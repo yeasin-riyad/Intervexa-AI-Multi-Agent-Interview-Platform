@@ -1,10 +1,6 @@
-
 import { motion } from "motion/react";
 
-import {
-  FaArrowRight,
-  FaRegCircleCheck,
-} from "react-icons/fa6";
+import { FaArrowRight, FaRegCircleCheck } from "react-icons/fa6";
 
 import {
   HiOutlineSparkles,
@@ -14,6 +10,7 @@ import {
   HiOutlineChartBar,
   HiOutlineArrowTrendingUp,
   HiOutlineBolt,
+  HiOutlineMicrophone,
 } from "react-icons/hi2";
 
 import { MdOutlineAutoGraph } from "react-icons/md";
@@ -48,8 +45,7 @@ const features = [
 
 const HeroSection = ({ onGetStarted }) => {
   return (
-    <section className="relative isolate overflow-hidden bg-[#fafaff] px-5 pb-20 pt-16 text-slate-900 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pb-32 lg:pt-24">
-
+    <section id="hero" className="relative isolate overflow-hidden bg-[#fafaff] px-5 pb-20 pt-16 text-slate-900 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pb-32 lg:pt-24">
       {/* Background Decorations */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -left-40 top-10 h-[400px] w-[400px] rounded-full bg-violet-300/20 blur-[120px]" />
@@ -61,18 +57,15 @@ const HeroSection = ({ onGetStarted }) => {
         <div
           className="absolute inset-0 opacity-[0.025]"
           style={{
-            backgroundImage:
-              "radial-gradient(#64748b 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(#64748b 1px, transparent 1px)",
             backgroundSize: "24px 24px",
           }}
         />
       </div>
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* Hero Content */}
         <div className="grid items-center gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -80,7 +73,6 @@ const HeroSection = ({ onGetStarted }) => {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left"
           >
-
             {/* Badge */}
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-violet-200/70 bg-white/80 px-4 py-2 shadow-sm shadow-violet-100/50 backdrop-blur-md">
               <span className="relative flex h-2 w-2">
@@ -98,10 +90,7 @@ const HeroSection = ({ onGetStarted }) => {
             {/* Heading */}
             <h1 className="text-[42px] font-black leading-[1.12] tracking-[-0.055em] text-slate-950 sm:text-6xl lg:text-[64px] xl:text-[72px]">
               Your Next Big
-              <span className="block">
-                Opportunity
-              </span>
-
+              <span className="block">Opportunity</span>
               <span className="mt-1 block bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
                 Starts Here.
               </span>
@@ -124,7 +113,6 @@ const HeroSection = ({ onGetStarted }) => {
                 className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-violet-500/25 transition-shadow hover:shadow-violet-500/40 sm:w-auto"
               >
                 Get Started for Free
-
                 <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
               </motion.button>
 
@@ -154,9 +142,7 @@ const HeroSection = ({ onGetStarted }) => {
                   <div
                     key={letter}
                     className={`flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-[#fafaff] text-xs font-bold text-white ${
-                      index % 2 === 0
-                        ? "bg-violet-600"
-                        : "bg-indigo-600"
+                      index % 2 === 0 ? "bg-violet-600" : "bg-indigo-600"
                     }`}
                   >
                     {letter}
@@ -185,13 +171,11 @@ const HeroSection = ({ onGetStarted }) => {
             transition={{ duration: 0.8, delay: 0.15 }}
             className="relative mx-auto w-full max-w-[650px] lg:mx-0"
           >
-
             {/* Decorative Glow */}
             <div className="absolute -inset-5 -z-10 rounded-[35px] bg-gradient-to-br from-violet-300/30 via-indigo-300/20 to-purple-300/30 blur-2xl" />
 
             {/* Main Dashboard */}
             <div className="overflow-hidden rounded-2xl border border-white bg-white shadow-[0_25px_90px_-25px_rgba(79,70,229,0.25)] sm:rounded-3xl">
-
               {/* Browser Header */}
               <div className="flex h-12 items-center justify-between border-b border-slate-100 bg-white px-4 sm:px-5">
                 <div className="flex items-center gap-1.5">
@@ -208,10 +192,8 @@ const HeroSection = ({ onGetStarted }) => {
               </div>
 
               <div className="grid min-h-[390px] sm:min-h-[440px] md:grid-cols-[145px_1fr]">
-
                 {/* Sidebar */}
                 <aside className="hidden border-r border-slate-100 bg-white p-4 md:flex md:flex-col">
-
                   <div className="flex items-center gap-2 border-b border-slate-100 pb-5">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white">
                       <HiOutlineSparkles className="text-lg" />
@@ -236,7 +218,11 @@ const HeroSection = ({ onGetStarted }) => {
                   </p>
 
                   {[
-                    { label: "Dashboard", icon: HiOutlineSquares2X2, active: true },
+                    {
+                      label: "Dashboard",
+                      icon: HiOutlineSquares2X2,
+                      active: true,
+                    },
                     { label: "Resume Scorer", icon: HiOutlineDocumentText },
                     { label: "Career Roadmap", icon: HiOutlineAcademicCap },
                     { label: "Analytics", icon: HiOutlineChartBar },
@@ -259,9 +245,7 @@ const HeroSection = ({ onGetStarted }) => {
                   })}
 
                   <div className="mt-auto rounded-xl bg-gradient-to-br from-slate-900 to-indigo-950 p-3 text-white">
-                    <p className="text-[9px] text-white/60">
-                      Interview Coins
-                    </p>
+                    <p className="text-[9px] text-white/60">Interview Coins</p>
 
                     <p className="mt-1 text-lg font-bold">120</p>
 
@@ -273,7 +257,6 @@ const HeroSection = ({ onGetStarted }) => {
 
                 {/* Dashboard Content */}
                 <div className="min-w-0 bg-[#f8f9fd] p-4 sm:p-6">
-
                   {/* Dashboard Heading */}
                   <div className="mb-5 flex items-center justify-between gap-3">
                     <div>
@@ -427,7 +410,6 @@ const HeroSection = ({ onGetStarted }) => {
                       ))}
                     </div>
                   </div>
-
                 </div>
               </div>
             </div>
@@ -483,62 +465,205 @@ const HeroSection = ({ onGetStarted }) => {
                 </div>
               </div>
             </motion.div>
-
           </motion.div>
         </div>
 
+        
         {/* Bottom Feature Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-          className="mt-24 grid grid-cols-1 gap-5 border-t border-slate-200/70 pt-9 sm:grid-cols-3 sm:gap-8"
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="relative mt-28"
         >
-          {[
-            {
-              icon: HiOutlineSparkles,
-              title: "Multi-Agent AI",
-              description: "Intelligent agents for realistic interview practice.",
-            },
-            {
-              icon: HiOutlineAcademicCap,
-              title: "Personalized Learning",
-              description: "Improve your skills with tailored career roadmaps.",
-            },
-            {
-              icon: HiOutlineChartBar,
-              title: "Detailed Analytics",
-              description: "Understand your strengths and track your growth.",
-            },
-          ].map((feature) => {
-            const Icon = feature.icon;
+          {/* Decorative Background */}
+          <div className="pointer-events-none absolute -inset-x-10 top-10 -z-10 h-[90%] rounded-[40px] bg-gradient-to-r from-violet-100/50 via-indigo-100/40 to-purple-100/50 blur-3xl" />
 
-            return (
-              <div
-                key={feature.title}
-                className="flex items-start gap-4"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-xl text-violet-700">
-                  <Icon />
+          {/* Section Heading */}
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/80 px-4 py-2 shadow-sm shadow-violet-100"
+            >
+              <HiOutlineSparkles className="text-base text-violet-600" />
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-violet-700">
+                The IntervexaAI Advantage
+              </span>
+            </motion.div>
+
+            <h2 className="text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 sm:text-4xl lg:text-5xl">
+              Your Career Deserves
+              <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                More Than Preparation.
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
+              From your first practice session to your next career milestone,
+              IntervexaAI brings intelligent tools and meaningful insights
+              together to help you move forward with confidence.
+            </p>
+          </div>
+
+          {/* Feature Cards */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: HiOutlineSparkles,
+                number: "01",
+                category: "INTELLIGENCE",
+                title: "Multi-Agent Intelligence",
+                description:
+                  "A coordinated team of specialized AI agents helps you analyze, practice, improve, and plan your career journey.",
+                highlight: "One platform. Multiple AI specialists.",
+                iconBg: "from-violet-500 to-purple-600",
+                glow: "bg-violet-500",
+              },
+              {
+                icon: HiOutlineMicrophone,
+                number: "02",
+                category: "PRACTICE",
+                title: "Realistic Interviews",
+                description:
+                  "Experience interactive interview simulations designed to challenge your knowledge and strengthen your communication.",
+                highlight: "Practice before the real opportunity.",
+                iconBg: "from-indigo-500 to-blue-600",
+                glow: "bg-indigo-500",
+              },
+              {
+                icon: HiOutlineAcademicCap,
+                number: "03",
+                category: "DEVELOPMENT",
+                title: "Personalized Growth",
+                description:
+                  "Identify skill gaps and discover structured learning recommendations that align with your professional goals.",
+                highlight: "A learning path built around you.",
+                iconBg: "from-blue-500 to-cyan-600",
+                glow: "bg-blue-500",
+              },
+              {
+                icon: HiOutlineChartBar,
+                number: "04",
+                category: "ANALYTICS",
+                title: "Performance Insights",
+                description:
+                  "Turn interview results into actionable insights. Understand your strengths and measure your progress over time.",
+                highlight: "Measure progress. Build confidence.",
+                iconBg: "from-purple-500 to-pink-600",
+                glow: "bg-purple-500",
+              },
+            ].map((feature, index) => {
+              const Icon = feature.icon;
+
+              return (
+                <motion.div
+                  key={feature.number}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.12,
+                  }}
+                  whileHover={{ y: -8 }}
+                  className="group relative flex min-h-[290px] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_10px_35px_-25px_rgba(15,23,42,0.25)] backdrop-blur-xl transition-all duration-500 hover:border-violet-200 hover:shadow-[0_25px_55px_-25px_rgba(99,102,241,0.3)]"
+                >
+                  {/* Hover Glow */}
+                  <div
+                    className={`pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full ${feature.glow} opacity-0 blur-[65px] transition-opacity duration-500 group-hover:opacity-20`}
+                  />
+
+                  {/* Top Row */}
+                  <div className="relative flex items-center justify-between">
+                    <div
+                      className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.iconBg} text-white shadow-lg transition-all duration-500 group-hover:rotate-[-6deg] group-hover:scale-110`}
+                    >
+                      <Icon className="text-2xl" />
+                    </div>
+
+                    <span className="text-4xl font-black tracking-tighter text-slate-100 transition-colors duration-300 group-hover:text-violet-100">
+                      {feature.number}
+                    </span>
+                  </div>
+
+                  {/* Category */}
+                  <div className="relative mt-7">
+                    <span className="text-[9px] font-extrabold tracking-[0.2em] text-violet-600">
+                      {feature.category}
+                    </span>
+
+                    <h3 className="mt-2 text-base font-extrabold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-violet-700">
+                      {feature.title}
+                    </h3>
+
+                    <p className="mt-3 text-xs leading-[1.9] text-slate-500">
+                      {feature.description}
+                    </p>
+                  </div>
+
+                  {/* Supporting Highlight */}
+                  <div className="relative mt-auto border-t border-slate-100 pt-5">
+                    <div className="flex items-start gap-2">
+                      <FaRegCircleCheck className="mt-0.5 shrink-0 text-xs text-emerald-500" />
+                      <span className="text-[10px] font-semibold leading-relaxed text-slate-600">
+                        {feature.highlight}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Bottom Hover Accent */}
+                  <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-violet-500 via-indigo-500 to-purple-500 transition-all duration-500 group-hover:w-full" />
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Bottom Trust Panel */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative mt-10 overflow-hidden rounded-2xl border border-violet-100 bg-white/80 px-5 py-7 shadow-[0_12px_40px_-30px_rgba(99,102,241,0.35)] sm:px-8"
+          >
+            <div className="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full bg-violet-200/30 blur-3xl" />
+
+            <div className="relative flex flex-col items-center justify-between gap-5 md:flex-row">
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-200">
+                  <HiOutlineBolt className="text-2xl" />
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
-                    {feature.title}
+                  <h3 className="text-sm font-extrabold text-slate-900 sm:text-base">
+                    Your Next Opportunity Starts With You.
                   </h3>
 
-                  <p className="mt-1 text-xs leading-6 text-slate-500">
-                    {feature.description}
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                    Make every practice session a step toward your career goals.
                   </p>
                 </div>
               </div>
-            );
-          })}
-        </motion.div>
 
-        <p className="mt-12 text-center text-[10px] font-semibold tracking-[0.2em] text-slate-400">
-          YOUR JOURNEY TO CAREER SUCCESS STARTS HERE
-        </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {["Practice", "Improve", "Succeed"].map((item, index) => (
+                  <div key={item} className="flex items-center gap-3">
+                    <span className="rounded-full border border-violet-100 bg-violet-50 px-3 py-2 text-[10px] font-bold text-violet-700">
+                      {item}
+                    </span>
+
+                    {index !== 2 && (
+                      <FaArrowRight className="text-[9px] text-slate-300" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
 
       </div>
     </section>
